@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; font-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<title>24-Stage Workflow Builder • OPS · Volume 01 | Wren &amp; Reason</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#F5F2EA;--teal:#1F4E52;--dark:#143638;--gold:#A5762F;--ink:#22282A;--quiet:#475D5D;--line:#C8D4CE;--mist:#E5EFEC;--card:#FFFEFB;--serif:Georgia,'Times New Roman',serif;--shadow:0 5px 18px #14363808}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--paper);color:var(--ink);font:18px/1.45 "Segoe UI",Arial,sans-serif;margin:0;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul{margin:0}
+h1,h2{color:var(--dark);font:700 clamp(34px,3.65vw,49px)/1.1 var(--serif);letter-spacing:-.028em;text-wrap:balance}
+h2{font-size:clamp(31px,3.2vw,41px)}
+h3{font-size:18px}
+.wrap{width:min(1200px,94%);margin-inline:auto}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.between{justify-content:space-between}
+header{background:var(--dark);color:#fff;border-bottom:4px solid var(--gold)}
+header .wrap{min-height:80px;padding:11px 0}
+.brand{font:700 24px/1.1 var(--serif);gap:13px}
+.brand img{background:white;border-radius:50%;width:52px;height:52px;border:3px solid var(--paper)}
+.edition{letter-spacing:.055em;color:var(--paper)}
+main{padding:30px 0 36px}
+button,textarea,input{font:inherit;color:inherit}
+button{display:inline-flex;gap:9px;align-items:center;justify-content:center;min-height:52px;min-width:52px;background:white;border:1.5px solid var(--teal);border-radius:8px;padding:10px 17px;color:var(--teal);font-weight:650;cursor:pointer;line-height:1.25}
+button:hover{background:var(--mist)}
+.primary,.primary:hover{background:var(--teal);color:white}
+.primary:hover{background:var(--dark)}
+button:disabled{color:var(--quiet);background:var(--paper);border-color:#B4C2BE;cursor:default}
+button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #734803;outline-offset:3px}
+svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.actions{gap:10px}
+.summary{margin:19px 0 24px;gap:20px}
+.progress{flex:1;gap:17px}
+progress{flex:1;display:block;width:100%;min-width:90px;height:11px;border:none;border-radius:12px;overflow:hidden;background:#D4DFD9;color:var(--teal);appearance:none}
+progress::-webkit-progress-bar{background:#D4DFD9}
+progress::-webkit-progress-value{background:var(--teal);border-radius:10px}
+progress::-moz-progress-bar{background:var(--teal);border-radius:10px}
+#count{font-variant-numeric:tabular-nums;font-weight:600;color:var(--teal)}
+#save{color:var(--quiet);gap:8px}
+.workspace{display:grid;grid-template-columns:minmax(344px,34%) 1fr;gap:24px;align-items:start}
+.panel{border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--card)}
+nav{position:sticky;top:16px;display:flex;flex-direction:column;max-height:max(460px,calc(100vh - 32px))}
+.navbar{padding:14px 17px;border-bottom:1px solid var(--line)}
+.navbar strong{font:700 25px var(--serif);color:var(--dark)}
+#list{padding:2px 12px 14px;overflow:auto;scrollbar-color:#728F89 transparent;scrollbar-width:thin}
+.group{color:var(--dark);padding:18px 7px 12px}
+.stage{justify-content:stretch;width:100%;text-align:left;gap:12px;padding:11px 10px;border:1px solid transparent;border-bottom:1px solid var(--line);background:none;color:var(--ink);border-radius:0;font-weight:500}
+.stage[aria-current]{background:var(--mist);border:1px solid #95B2A9;border-left:5px solid var(--teal);border-radius:8px;color:var(--dark);padding-left:6px}
+.stage .number{font-weight:700;font-variant-numeric:tabular-nums;color:var(--teal)}
+.stage .title{flex:1;font-weight:650}
+.stage .page{display:block;color:var(--quiet);font-weight:400;margin-top:3px}
+.status{color:var(--teal);display:flex;align-items:center}
+#editor{padding:clamp(20px,2.7vw,38px)}
+.meta{color:var(--teal);font-weight:700;margin-bottom:13px}
+#marker{text-transform:uppercase;letter-spacing:.09em}
+#pg{font-weight:500}
+#purpose{font-size:20px;margin-top:10px;color:var(--quiet)}
+.example{margin:23px 0;padding:16px 19px 18px;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;background:var(--paper)}
+.example h3{color:var(--dark)}
+#example{font:20px/1.44 var(--serif);margin-top:8px}
+label{font-weight:700;color:var(--dark);display:block}
+textarea,input{display:block;min-height:54px;width:100%;margin-top:7px;border:1.5px solid #68807D;border-radius:8px;padding:12px 13px;background:white;line-height:1.45}
+textarea{resize:vertical}
+textarea::placeholder,input::placeholder{opacity:1;color:#526765}
+.fields{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin-top:20px}
+.moves{margin-top:25px;padding-top:21px;border-top:1px solid var(--line)}
+#all,#closeList,#mobileUnlock{display:none}
+footer{color:var(--quiet);margin-top:22px;padding-bottom:8px}
+dialog{background:var(--card);padding:28px;width:min(500px,94vw);border:1px solid var(--line);border-radius:15px;color:var(--ink);box-shadow:0 20px 60px #10282E55}
+dialog::backdrop{background:#10282EB5}
+dialog h2{font-size:32px}
+dialog p{margin:14px 0}
+dialog .row{justify-content:flex-end;margin-top:22px}
+#code{letter-spacing:.35em;width:100%;font-size:24px;text-align:center}
+#bad{color:#8F291B;margin:12px 0 0;font-weight:600}
+#notice:not(:empty){margin-bottom:16px;color:var(--dark);border-left:4px solid var(--teal);padding:9px 14px;background:var(--mist)}
+#access{color:var(--teal);font-weight:600}
+#unlock{padding:10px 12px}
+#activeStatus{font-weight:600;color:var(--teal)}
+@media(max-width:960px){
+.workspace{display:block}
+#all,#closeList,#mobileUnlock{display:inline-flex}
+nav{max-height:none;position:static}
+nav:not(.open),nav.open+#editor{display:none}
+#list{overflow:visible}
+h1{flex-basis:100%}
+nav.open{margin-top:16px}
+.summary{margin-top:14px}
+}
+@media(max-width:620px){
+.wrap{width:calc(100% - 28px)}
+header .wrap{min-height:66px;gap:8px}
+.brand{font-size:20px;gap:8px}
+.brand img{width:40px;height:40px}
+.edition{letter-spacing:0}
+main{padding-top:20px}
+h1{font-size:33px}
+.actions{gap:7px;width:100%}
+.actions button{flex:auto;padding:10px 8px}
+.actions svg{display:none}
+.progress{flex-basis:100%;gap:10px}
+.summary{gap:8px;margin-bottom:16px}
+#editor{padding:18px}
+#purpose{font-size:18px}
+#example{font-size:19px}
+.example{padding:12px 14px 16px;margin:18px 0}
+.fields{grid-template-columns:1fr}
+.moves button{padding-inline:12px;flex:1}
+.moves{gap:10px}
+#activeStatus{order:-1;flex-basis:100%}
+.navbar{gap:8px}
+dialog{padding:21px}
+}
+@media(max-width:370px){
+.brand img{display:none}
+header .wrap{gap:10px}
+h1{font-size:30px}
+#editor{padding:15px}
+button{padding-inline:11px}
+.moves svg{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap row between"><div class="brand row"><img alt="" src="data:image/jpeg;base64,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">Wren &amp; Reason</div><div class="edition">OPS · Volume 01</div></div></header>
+<main class="wrap">
+<div class="row between">
+<h1>24-Stage Workflow Builder</h1>
+<div class="actions row">
+<button id="all" aria-expanded="false" aria-controls="stages">Stages</button>
+<button id="reset">Reset</button>
+<button id="export" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</button>
+</div></div>
+<div class="row between summary"><div class="row progress"><span id="count" aria-live="polite"></span><progress aria-label="Stages with done evidence" value="0" max="24"></progress></div><span class="row" id="save" role="status"></span><button id="mobileUnlock">Unlock all</button></div>
+<div id="notice" role="status" aria-live="polite"></div>
+<div class="workspace">
+<nav class="panel" id="stages" aria-label="Workflow stages">
+<div class="navbar row between"><strong>Stage list</strong><button id="unlock">Unlock all</button><span id="access" hidden>All open</span><button id="closeList">Close</button></div>
+<div id="list"></div>
+</nav>
+<section class="panel" id="editor" aria-labelledby="name">
+<div class="meta row between"><span id="marker"></span><span id="pg"></span></div>
+<h2 id="name" tabindex="-1"></h2>
+<p id="purpose"></p>
+<div class="example"><div class="row between"><h3>From the book</h3><button id="use">Use example</button></div><p id="example"></p></div>
+<label for="evidence">Done evidence</label>
+<textarea id="evidence" rows="3" placeholder="What record will show this step is done?"></textarea>
+<div class="fields">
+<div><label for="owner">Owner</label><textarea id="owner" rows="2" placeholder="Who takes this step?"></textarea></div>
+<div><label for="gate">Approval gate</label><textarea id="gate" rows="2" placeholder="What needs a yes, and from whom?"></textarea></div>
+</div>
+<div class="row between moves">
+<button id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Previous</button>
+<span id="activeStatus"></span>
+<button id="next" class="primary">Next stage</button>
+</div>
+</section>
+</div>
+<footer class="row between"><span>From First Inquiry to Final Files · Eunju Song</span><span>Export a CSV to keep a copy of all 24 rows.</span></footer>
+</main>
+<dialog id="accessDialog" aria-labelledby="accessHeading" aria-describedby="hint">
+<h2 id="accessHeading">Unlock all 24 stages</h2>
+<p id="hint">Find the four-digit code on the Bonus Online Workflow Builder page of your OPS Volume 01 book.</p>
+<label for="code">Book code · Page 221</label>
+<input id="code" aria-describedby="hint bad" autocomplete="off" inputmode="numeric" pattern="[0-9]{4}" autofocus>
+<p id="bad" role="alert" aria-live="assertive"></p>
+<div class="row"><button id="cancel">Cancel</button><button class="primary" id="check">Unlock</button></div>
+</dialog>
+<dialog id="confirmDialog" aria-labelledby="question" aria-describedby="detail">
+<h2 id="question"></h2><p id="detail"></p>
+<div class="row"><button id="keep" autofocus>Cancel</button><button class="primary" id="accept"></button></div>
+</dialog>
+<script>
+'use strict';
+const stages=[{"name": "The First Message", "purpose": "Find out what someone needs to use and when they need it.", "evidence": "A saved inquiry note names the contact, the likely deliverable, the date in question, and the next reply you owe.", "page": 13}, {"name": "The Short Call", "purpose": "Use a short conversation to settle the questions that would take several emails.", "evidence": "A call recap says how the work will be used, what you decided, and who will check the open question by what date.", "page": 17}, {"name": "The Fit Check", "purpose": "Decide whether you can take the job, offer a smaller version, or pass.", "evidence": "Your dated fit note compares available hours with the work estimate and records a yes, a smaller offer, or a pass.", "page": 21}, {"name": "The Scope Line", "purpose": "Write down what you will deliver, what the client supplies, and where the work stops.", "evidence": "A saved scope statement lists the output, client inputs, included review, and a specific exclusion.", "page": 25}, {"name": "The Written Quote", "purpose": "Put the work, fee, and dates together so the client can weigh one clear offer.", "evidence": "A numbered quote on file ties a defined scope to a fee, payment schedule, delivery conditions, and reply deadline.", "page": 29}, {"name": "The Approval Point", "purpose": "Confirm who can say yes to the offer and what must happen before you begin.", "evidence": "A dated approval entry pairs the authorized reply with the accepted quote number and the status of each start condition.", "page": 33}, {"name": "The Kickoff Note", "purpose": "Give everyone the same starting point and one clear first assignment.", "evidence": "The sent kickoff note identifies the first task, its owner, the response deadline, and the first work session.", "page": 37}, {"name": "The Intake File", "purpose": "Check each item the client sends against the list of things you need to work.", "evidence": "An intake list gives each source a location, a test result, and an owner and due date for any missing item.", "page": 41}, {"name": "The Working Calendar", "purpose": "Work back from delivery and reserve time for both making and reviewing the work.", "evidence": "A shared schedule shows who owes each handoff, the review window, the delivery time, and the effect of late notes.", "page": 45}, {"name": "The Version Rule", "purpose": "Give each review copy a name that points to one particular state of the work.", "evidence": "A version key on file shows the naming pattern, when the number changes, and where reviewers find the current proof.", "page": 49}, {"name": "The Single Thread", "purpose": "Choose one place where a request becomes an instruction you can act on.", "evidence": "A pinned message names the decision thread, the person combining feedback, and how outside comments reach the working list.", "page": 53}, {"name": "The Change vs. Fix Test", "purpose": "Compare a new request with the last approved instruction before you decide how to handle it.", "evidence": "A comparison note pairs each request with the approved requirement, its classification, and the action you will take.", "page": 57}, {"name": "The Rough Draft", "purpose": "Show enough of the work for the client to make one useful choice.", "evidence": "The draft email identifies the version, the unfinished parts and the one decision you need from the reviewer.", "page": 61}, {"name": "The First Review Round", "purpose": "Turn a pile of comments on one draft into a list you and the client can act on.", "evidence": "The lead reviewer has confirmed one list of edits, corrections and open requests tied to the first draft.", "page": 65}, {"name": "The Change Note", "purpose": "Give the client a clear choice about extra work while keeping the original plan intact.", "evidence": "A dated change note records the proposed addition, fee, timing and the client’s decision to accept, defer or decline.", "page": 69}, {"name": "The Revision Limit", "purpose": "Count the revision rounds you agreed to and tell the client what remains.", "evidence": "The revision log ties the new proof to the feedback list and shows rounds used, rounds left and corrections outside the count.", "page": 73}, {"name": "The Second Review", "purpose": "Check the revised proof against the agreed edits and look for anything that shifted.", "evidence": "A completed review sheet matches each requested edit to its result and identifies the proof that cleared the recheck.", "page": 77}, {"name": "The Approval Sign-off", "purpose": "Get a clear instruction to release a specific version for a specific use.", "evidence": "The saved approval names the approver, date, proof version, permitted use and person responsible for release.", "page": 81}, {"name": "The Final File Check", "purpose": "Open the actual exports and check them against the approved work and delivery list.", "evidence": "A dated export checklist records the count, format, dimensions and visual check of the files that passed inspection.", "page": 85}, {"name": "The Handoff Package", "purpose": "Arrange the approved files so the client can pick the right one on the first try.", "evidence": "The packing list matches every file in the delivery folder to a location and a client task.", "page": 89}, {"name": "The Delivery Message", "purpose": "Tell the recipient where the files are, how to use them and what to confirm.", "evidence": "The delivery thread contains the package name, access deadline and the intended user’s confirmation of a successful download.", "page": 93}, {"name": "The Invoice and Terms", "purpose": "Match the bill to the agreed work, prior payments and payment date.", "evidence": "The sent invoice shows the order reference, approved charges, credit for prior payments, balance, due date and payment method.", "page": 97}, {"name": "The Quiet Close", "purpose": "Close the finished work and give every remaining task a person and a date.", "evidence": "The closing entry separates completed work from open items and gives each remaining action an owner and a follow-up date.", "page": 101}, {"name": "The Post-Project Note", "purpose": "Turn one moment from the finished job into a better question for the next one.", "evidence": "A dated project note links one observed delay to a specific template edit and a test for the next job.", "page": 105}];
+const key='wr.ops.vol01.builder.v1';
+const $=id=>document.getElementById(id);
+const format=n=>String(n).padStart(2,'0');
+const groups=['Before you say yes','Starting clean','Making the work','Finishing and closing'];
+const fields=['evidence','owner','gate'];
+const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+const checkmark=icon('m4 12 5 5L20 6');
+const lock=icon('M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3');
+const circle=icon('M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0');
+const fresh=()=>({open:false,index:0,rows:stages.map(()=>({evidence:'',owner:'',gate:''}))});
+let state=fresh(),destination=0,confirmAction,broken=false;
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved&&typeof saved.open==='boolean'&&Number.isInteger(saved.index)&&saved.index>=0&&saved.index<24&&Array.isArray(saved.rows)&&saved.rows.length===24&&saved.rows.every(r=>r&&fields.every(k=>typeof r[k]==='string'))){
+  state=saved;
+  if(!state.open)state.index=0;
+ }
+}catch(error){broken=true}
+function setSaved(ok){
+ const v=ok?checkmark+'Saved in this browser':'Session only. Export a copy before closing.';
+ if($('save').dataset.mark!==v){$('save').dataset.mark=v;$('save').innerHTML=v}
+}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state));setSaved(true)}catch(error){setSaved(false)}
+}
+const buttons=stages.map((s,i)=>{
+ if(i%6===0){
+  const h=document.createElement('h3');h.className='group';h.textContent='ABCD'[i/6]+' · '+groups[i/6];$('list').append(h)
+ }
+ const b=document.createElement('button');b.className='stage';
+ b.innerHTML='<span class="number">'+format(i+1)+'</span><span class="title"></span><span class="status"></span>';
+ b.querySelector('.title').textContent=s.name;
+ const p=document.createElement('span');p.className='page';p.textContent='See page '+s.page;b.querySelector('.title').append(p);
+ b.onclick=()=>select(i);$('list').append(b);return b;
+});
+function progress(){
+ const filled=state.rows.map(r=>!!r.evidence.trim());
+ const n=filled.filter(Boolean).length;
+ const caption=n+' of 24 stages defined';
+ if($('count').textContent!==caption)$('count').textContent=caption;
+ document.querySelector('progress').value=n;
+ $('activeStatus').textContent=filled[state.index]?'Evidence set':'Needs evidence';
+ buttons.forEach((b,i)=>{
+  const locked=i>0&&!state.open;
+  const status=locked?'Locked':filled[i]?'Evidence set':'Needs evidence';
+  if(b.dataset.status!==status){
+   b.dataset.status=status;b.title=status;
+   b.setAttribute('aria-label','Stage '+format(i+1)+', '+stages[i].name+'. See page '+stages[i].page+'. '+status);
+   b.querySelector('.status').innerHTML=locked?lock:filled[i]?checkmark:circle;
+  }
+ });
+}
+function sync(){
+ const idx=state.index,s=stages[idx];
+ $('marker').textContent='Stage '+format(idx+1)+' · '+'ABCD'[Math.floor(idx/6)];
+ $('pg').textContent='See page '+s.page;$('name').textContent=s.name;$('purpose').textContent=s.purpose;$('example').textContent=s.evidence;
+ fields.forEach(k=>$(k).value=state.rows[idx][k]);
+ $('unlock').hidden=state.open;$('mobileUnlock').hidden=state.open;$('access').hidden=!state.open;
+ $('prev').disabled=idx===0;
+ $('next').textContent=!state.open?'Unlock all':idx===23?'Export CSV':'Next stage';
+ buttons.forEach((b,i)=>i===idx?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ progress();
+}
+const narrow=matchMedia('(max-width:960px)');
+function toggleList(on){
+ $('stages').classList.toggle('open',on);$('all').setAttribute('aria-expanded',String(on));$('all').textContent=on?'Editor':'Stages';
+ if(narrow.matches){
+  if(on){$('closeList').focus();$('stages').scrollIntoView({block:'start'})}
+  else $('all').focus();
+ }
+}
+function centerRow(){
+ const selected=buttons[state.index],box=$('list');
+ if(!narrow.matches){
+  const pos=selected.getBoundingClientRect().top-box.getBoundingClientRect().top;
+  if(pos<0||pos+selected.offsetHeight>box.clientHeight)box.scrollTop+=pos-64;
+ }
+}
+function select(i){
+ if(i>0&&!state.open){askCode(i);return}
+ $('notice').textContent='';state.index=i;save();sync();toggleList(false);
+ $('name').focus();$('editor').scrollIntoView({block:'nearest'});centerRow();
+}
+function askCode(i){
+ destination=i;$('code').value='';$('bad').textContent='';$('code').removeAttribute('aria-invalid');
+ $('accessDialog').showModal();$('code').focus();
+}
+function unlock(){
+ if($('code').value!=='7001'){
+  $('bad').textContent='That code didn’t match. Check page 221 and try again.';$('code').setAttribute('aria-invalid','true');$('code').select();return
+ }
+ state.open=true;$('accessDialog').close();select(destination);$('notice').textContent='All 24 stages are open. Your entries are ready to edit.';
+}
+function ask(title,detail,action,fn){
+ $('question').textContent=title;$('detail').textContent=detail;$('accept').textContent=action;confirmAction=fn;$('confirmDialog').showModal()
+}
+$('accept').onclick=()=>{$('confirmDialog').close();confirmAction()};
+$('keep').onclick=()=>$('confirmDialog').close();
+$('cancel').onclick=()=>$('accessDialog').close();
+$('code').onkeydown=e=>{if(e.key==='Enter')unlock()};
+$('check').onclick=unlock;
+$('unlock').onclick=$('mobileUnlock').onclick=()=>askCode(0);
+$('all').onclick=()=>toggleList(!$('stages').classList.contains('open'));
+$('closeList').onclick=()=>toggleList(false);
+$('prev').onclick=()=>select(state.index-1);
+$('next').onclick=()=>state.index===23?exportCsv():select(state.index+1);
+fields.forEach(k=>$(k).oninput=()=>{
+ $('notice').textContent='';state.rows[state.index][k]=$(k).value;save();progress()
+});
+$('use').onclick=()=>{
+ const apply=()=>{$('evidence').value=stages[state.index].evidence;$('evidence').oninput();$('evidence').focus()};
+ if($('evidence').value.trim()&&$('evidence').value!==stages[state.index].evidence)ask('Replace your evidence?','This will replace only the done evidence for this stage with the example from the book.','Replace',apply);
+ else apply();
+};
+$('reset').onclick=()=>ask('Reset this workflow?','This clears all 24 stages in this browser and locks stages 02–24 again. Export a copy first if you need one.','Reset workflow',()=>{
+ state=fresh();select(0);$('notice').textContent='Workflow reset. Stage 01 is ready.';
+});
+function quoteCell(v){
+ const safe=/^[\s\u0000-\u001f]*[=+@\-＝＋＠－]|^[\t\r\n]/u.test(v)?"'"+v:v;
+ return '"'+safe.replace(/"/g,'""')+'"';
+}
+function exportCsv(){
+ if(!state.open){askCode(0);return}
+ const lines=['stage,name,done_evidence,owner,approval_gate'];
+ state.rows.forEach((r,i)=>lines.push([format(i+1),stages[i].name,r.evidence,r.owner,r.gate].map(quoteCell).join(',')));
+ const blob=new Blob(['\uFEFF',lines.join('\r\n'),'\r\n'],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='OPS01_workflow.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ $('notice').textContent='CSV prepared with 24 rows. Check your downloads.';
+}
+$('export').onclick=exportCsv;
+sync();if(!broken)save();else setSaved(false);centerRow();
+</script>
+</body>
+</html>
