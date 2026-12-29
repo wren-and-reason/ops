@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; font-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>24-Stage Change Builder · OPS Volume 04 · Wren &amp; Reason</title>
+<style>
+:root{--paper:#F5F2EA;--teal:#1F4E52;--deep:#143638;--gold:#A5762F;--ink:#22282A;--white:#fffefa;--rule:#d1d4c9;--mint:#e8f1ed;--muted:#435b5b;--hazard:#8c321f;--serif:Georgia,'Times New Roman',serif;font-size:18px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:1rem/1.47 system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);line-height:1.08;letter-spacing:-.024em}
+h1{font-size:clamp(2rem,4.5vw,3.36rem)}h2{font-size:clamp(1.9rem,3vw,2.55rem);color:var(--deep)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;font-weight:650;background:var(--white);color:var(--teal);border:1.5px solid var(--teal);border-radius:7px;min-height:52px;min-width:52px;padding:10px 17px;line-height:1.25;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+button:hover:enabled{background:var(--mint)}button.primary{background:var(--teal);color:white}button.primary:hover:enabled{background:var(--deep)}
+button:disabled{cursor:default;background:#ebece6;color:#4b5d5b;border-color:#adb9b2}
+:is(button,input,textarea):focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #8a5214;outline-offset:3px}
+button svg{flex:0 0 22px}svg{display:block}
+input,textarea{display:block;width:100%;border:1.5px solid #617b76;background:#fff;border-radius:6px;padding:11px 14px;min-height:54px}
+textarea{resize:vertical;min-height:96px}input::placeholder,textarea::placeholder{color:#526964;opacity:1}
+label{display:block;color:var(--deep);font-weight:700;margin-bottom:6px}
+.shell{max-width:1280px;width:94%;margin:auto}
+header{background:var(--deep);color:var(--white);border-top:5px solid var(--gold)}
+.mast{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:21px 0 25px}
+.imprint{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;color:#f7d799;font-weight:600}
+.imprint img{border-radius:50%}.imprint strong{display:flex;gap:9px;align-items:center;font:700 1.18rem var(--serif);letter-spacing:.01em}.imprint span{padding-left:16px;border-left:1px solid #bb9f6c;letter-spacing:.025em}
+.mast h1{margin:10px 0 6px}.mast p{color:#e0ece9;font-size:1.04rem}
+.art{width:236px;flex-shrink:0}
+.summary{background:var(--white);border-bottom:1px solid var(--rule)}
+.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.bar{padding:18px 0;gap:17px 32px}
+.progress{flex:1 1 330px;max-width:570px}
+#progressText{display:block;color:var(--deep);font-weight:700;font-variant-numeric:tabular-nums}
+.track{margin-top:9px;width:100%;height:10px;background:#d9e2db;border-radius:3px;overflow:hidden}
+#meter{height:100%;background:var(--teal)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.layout{display:grid;grid-template-columns:minmax(320px,32%) 1fr;align-items:start;gap:24px;margin:28px 0 20px}
+nav,article,dialog{background:var(--white);border:1px solid var(--rule);border-radius:12px;box-shadow:0 3px 5px #14363808}
+nav{overflow:hidden}
+.navhead{padding:20px 21px;border-bottom:1px solid var(--rule)}
+.navhead h2{font-size:1.58rem}
+#groupList{max-height:max(580px,75vh);overflow:auto;scrollbar-color:#718b82 #eaece5;scrollbar-width:thin}
+.groupTitle{display:flex;align-items:center;gap:11px;color:var(--deep);background:#f2f0e8;font-size:1rem;padding:13px 16px;border-bottom:1px solid var(--rule)}
+.groupTitle b{color:var(--white);background:var(--teal);display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:50%}
+.stage{display:grid;grid-template-columns:28px 1fr 23px;align-items:center;gap:12px;width:100%;text-align:left;border:none;border-radius:0;border-bottom:1px solid var(--rule);padding:15px 15px 15px 18px;color:var(--deep);line-height:1.36}
+.stage:disabled{background:var(--white);border-color:var(--rule);color:var(--muted)}
+.stage:focus-visible{outline-offset:-4px}.stage[aria-current=step]{background:var(--mint);box-shadow:inset 5px 0 var(--teal)}
+.stage>span:first-child{font-weight:700;font-variant-numeric:tabular-nums}
+.page{display:block;font-weight:400;color:var(--muted);margin-top:3px}
+article{padding:clamp(20px,2.6vw,38px);border-top:4px solid var(--teal)}
+.kicker{color:var(--teal);font-weight:700;display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:24px;height:3px;background:var(--gold)}
+#paperPage{color:var(--muted);font-weight:600}
+#stageName{margin:13px 0 9px;scroll-margin:36px}
+#purpose{font-size:1.08rem;max-width:65ch}
+.sample{background:#f7f2e5;border-left:4px solid var(--gold);padding:15px 20px;margin-top:21px}
+.sample h3{font-size:1rem;color:#684717;margin-bottom:3px}.sample p{font:1.19rem/1.4 var(--serif)}
+.fieldset{margin:24px 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.full{grid-column:1/-1}
+#status{display:flex;align-items:center;gap:9px;color:var(--teal);font-weight:600}
+#status[data-done=true]::before{content:'✓';font-size:1.12rem;font-weight:800}
+#saveInfo,#saving,footer,#accessDetails{color:var(--muted)}
+#saveInfo{margin:20px 0 0}
+#saving{flex:1 1 210px;text-align:right}
+.stepbar{border-top:1px solid var(--rule);padding-top:20px;margin-top:18px}
+.stepbar button{flex:0 1 auto}
+footer{border-top:1px solid #b8c4be;margin-top:26px;padding:21px 0 34px}
+footer p{max-width:74ch}
+.mobile{display:none}
+dialog{padding:26px;width:min(480px,94%);max-width:94%;color:var(--ink)}
+dialog::backdrop{background:#0d2629a8}
+dialog h2{font-size:1.83rem;margin-bottom:14px}
+dialog p{margin-top:10px}
+dialog .row{margin-top:20px}
+#codeLabel{margin-top:17px}#bookCode{font-size:1.3rem;letter-spacing:.3em;font-variant-numeric:tabular-nums}
+#codeError,#warning{color:var(--hazard);font-weight:700}
+#erase{color:white;background:#8c321f;border-color:#8c321f}
+#warning{margin-top:20px}#warning:empty,#codeError:empty{display:none}
+@media (max-width:950px){
+ .mast .art{width:165px}.layout{grid-template-columns:1fr}.mobile{display:inline-flex}
+ nav{display:none}main.listOpen nav{display:block}main.listOpen article{display:none}#groupList{max-height:none}
+ .progress{flex-basis:100%;max-width:none}.bar,.actions{width:100%}.actions button{flex:1 0 auto}
+}
+@media (max-width:660px){
+ .shell{width:92%}.mast{padding:18px 0}.mast h1{line-height:1.03;font-size:clamp(1.85rem,7.7vw,2.3rem);margin-top:12px}.mast .art{display:none}
+ .imprint{gap:5px 10px}.imprint span{padding-left:10px}.imprint strong{font-size:1.09rem}
+ .bar{padding:15px 0;gap:13px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .actions button{padding:9px}.actions #unlockPrompt{grid-column:1/-1;grid-row:1}.actions #export{grid-column:1/-1;grid-row:1}
+ .layout{margin:17px 0}.fieldset{grid-template-columns:1fr;gap:16px}
+ .row{gap:9px}.sample{padding:14px}.sample p{font-size:1.11rem}.stepbar button{padding:11px}
+ #saving{flex-basis:100%;text-align:left}article{padding:18px}
+ .kicker{gap:8px}.kicker:before{width:16px}
+ #purpose{font-size:1rem}h2{font-size:1.84rem}
+ dialog{padding:20px}dialog .row button{flex:1 0 auto}
+}
+@media (max-width:415px){.imprint img{display:none}}
+@media (max-width:380px){
+ .imprint span{padding-left:0;border:0}.actions button{gap:6px;padding:8px 5px}.stepbar button{flex:1 0 100%}
+}
+
+#useSample{margin-top:11px}
+#showNotes{margin-top:17px;width:100%}
+#notesDialog{width:min(650px,94%)}
+#notesDialog h2{margin:0}
+#notesDialog .row{margin-top:0}
+#notesContent button{display:block;text-align:left;width:100%;margin-top:13px}
+#notesContent span{display:block;font-weight:400;margin-top:7px;white-space:pre-wrap;line-height:1.4;color:var(--ink)}
+#notesContent strong{display:block;line-height:1.4}
+#accessDetails{margin-bottom:14px}
+#jump{position:absolute;left:-10000px;top:8px}#jump:focus{left:2%;top:15px}
+</style>
+</head>
+<body>
+<button id="jump">Skip to stage editor</button>
+<header>
+ <div class="shell mast">
+  <div><div class="imprint"><strong><img alt="" width="37" height="37" src="data:image/jpeg;base64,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"> Wren &amp; Reason</strong><span>OPS · Volume 04</span></div>
+   <h1>24-Stage Change Builder</h1>
+   <p>When a Client Changes the Brief</p>
+  </div>
+  <svg class="art" viewBox="0 0 250 140" aria-hidden="true" fill="none" stroke-linejoin="round">
+   <path d="M8 120H240M24 127h116" stroke="#7e998e" stroke-width="1.6"/>
+   <g transform="translate(10 45) rotate(-8 51 37)" stroke="#143638" stroke-width="2">
+    <rect x="0" y="10" width="101" height="67" rx="4" fill="#c1b596"/><rect y="5" width="101" height="67" rx="4" fill="#ebe3c9"/>
+    <rect width="101" height="67" rx="4" fill="#fff9e9"/><path d="M1 2l49 35L100 2" stroke="#9f9276"/><path d="M51 0v67M0 36h101" stroke="#a5762f" stroke-width="4"/>
+    <path d="M51 36c-16-25-26 5 0 0 21 5 17-22 0 0z" stroke="#9e6327" stroke-width="3"/>
+   </g>
+   <g transform="translate(138 52) rotate(7 48 31)" stroke="#143638" stroke-width="2">
+    <rect y="5" width="98" height="63" rx="4" fill="#99b9b0"/><rect width="98" height="63" rx="4" fill="#d8ebe5"/>
+    <path d="M2 2l47 35L96 2" stroke="#739088"/><path d="M49 0v62M0 33h98" stroke="#396c65" stroke-width="4"/>
+    <path d="M49 33c-16-23-26 5 0 0 20 6 18-22 0 0z" stroke="#396c65" stroke-width="3"/>
+   </g>
+   <g transform="translate(92 11) rotate(5 34 23)">
+    <rect width="68" height="46" rx="4" fill="#f6d494" stroke="#143638" stroke-width="2"/><path d="M14 13h38M14 23h30M14 33h16" stroke="#674621" stroke-width="3"/>
+   </g>
+   <path d="M66 28q-14 0-18 11m125-14q19 0 22 16m-10-6 10 6 5-11" stroke="#f6d494" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+ </div>
+</header>
+<div class="summary">
+ <div class="shell bar">
+  <div class="progress">
+   <span id="progressText" aria-live="polite">0 of 24 stages with evidence</span>
+   <div class="track" role="progressbar" aria-label="Stages with evidence" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><div id="meter"></div></div>
+  </div>
+  <div class="actions">
+   <button class="primary" id="unlockPrompt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0M12 15v3"/></svg>Unlock all stages</button>
+   <button class="primary" id="export" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Export CSV</button>
+   <button class="mobile" id="stagesBtn" aria-expanded="false" aria-controls="stageList"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h3M2 12h3M2 19h3M8 5h14M8 12h14M8 19h14"/></svg><span id="toggleLabel">Stage list</span></button>
+   <button id="reset">Reset</button>
+  </div>
+ </div>
+</div>
+<main class="shell">
+ <noscript>Turn on JavaScript to use the Change Builder.</noscript>
+ <p id="warning" role="alert"></p>
+ <div class="layout">
+  <nav id="stageList" aria-labelledby="listTitle">
+   <div class="navhead row"><h2 id="listTitle" tabindex="-1">All 24 stages</h2><button class="mobile" id="closeList">Back</button></div>
+   <div id="groupList"></div>
+  </nav>
+  <article id="sheet" aria-labelledby="stageName">
+   <div class="row"><span class="kicker" id="stageNo"></span><span id="paperPage"></span></div>
+   <h2 id="stageName" tabindex="-1"></h2>
+   <p id="purpose"></p>
+   <div class="sample"><h3>Done when</h3><p id="example"></p><button id="useSample">Use this wording</button></div>
+   <div class="fieldset">
+    <div class="full"><label for="done_evidence">Your evidence</label><textarea id="done_evidence" rows="3" placeholder="What record will show this step is done?"></textarea></div>
+    <div><label for="owner">Owner</label><input id="owner" placeholder="Who handles this?" autocomplete="off"></div>
+    <div><label for="approval_gate">Approval gate</label><input id="approval_gate" placeholder="Who signs off?" autocomplete="off"></div>
+    <div class="full"><label for="version_tag">Version tag</label><input id="version_tag" placeholder="v3 signed → v4 draft" autocomplete="off"></div>
+    <div class="full"><label for="rollback">What to roll back</label><textarea id="rollback" rows="2" placeholder="Name the part to undo and the part to keep."></textarea></div>
+   </div>
+   <div class="row"><span id="status" role="status"></span><span id="saving" aria-live="polite"></span></div>
+   <div class="row stepbar">
+    <button id="previous">‹ Previous</button>
+    <button id="next" class="primary">Next stage ›</button>
+   </div>
+   <button id="showNotes">Review versions and roll-backs</button>
+   <p id="saveInfo">The CSV includes each stage number, name, evidence, owner and approval gate. Version tags and roll-back notes stay in the builder.</p>
+  </article>
+ </div>
+</main>
+<footer class="shell">
+ <p id="accessDetails">Stage 01 is open. Use the code on page 221 to edit the other stages and export all 24 rows.</p>
+ <div class="row"><p>Wren &amp; Reason · Eunju Song</p><p>OPS · Volume 04</p></div>
+</footer>
+<dialog id="notesDialog" aria-labelledby="notesTitle">
+ <div class="row"><h2 id="notesTitle">Roll-back sheet</h2><button id="closeNotes" autofocus>Close</button></div>
+ <p id="notesHelp"></p><div id="notesContent"></div>
+</dialog>
+<dialog id="access" aria-labelledby="accessTitle">
+ <h2 id="accessTitle">Unlock all 24 stages</h2>
+ <p>Find the four-digit code on the Bonus Online Change Builder page of your OPS Volume 04 book.</p>
+ <p>See page 221.</p>
+ <label id="codeLabel" for="bookCode">Book code</label>
+ <input id="bookCode" inputmode="numeric" autocomplete="off" aria-describedby="codeError" autofocus>
+ <p id="codeError" role="alert"></p>
+ <div class="row"><button id="cancelCode">Cancel</button><button id="unlock" class="primary">Unlock</button></div>
+</dialog>
+<dialog id="confirmReset" aria-labelledby="resetTitle">
+ <h2 id="resetTitle">Clear this plan?</h2>
+ <p>Reset erases your entries for every stage, including version tags and roll-back notes. You’ll need the book code to unlock the stages again.</p>
+ <div class="row"><button id="cancelReset" autofocus>Keep my plan</button><button id="erase">Erase and reset</button></div>
+</dialog>
+<script>
+'use strict';
+const stages=[{"name":"The Change Message","purpose":"Set the client’s exact words beside the last version they approved.","done_evidence":"A dated intake note pairs the original message with the marked row and its proposed replacement text.","page":13},{"name":"The Pause Step","purpose":"Hold the next irreversible action while the rest of the job stays on track.","done_evidence":"The shop’s reply records the job number, the last completed operation and the instruction required to resume cutting.","page":17},{"name":"The Version Freeze","purpose":"Preserve the last approved state before you touch a single letter.","done_evidence":"A locked folder holds the approved proof, its matching source drawing and the director’s dated signoff.","page":21},{"name":"The Change Log","purpose":"Give each request a number that follows it across calls, files and decisions.","done_evidence":"Two numbered entries show the source, time, decision owner and current status of each request.","page":25},{"name":"The Impact Check","purpose":"Trace the edit into every place that uses the same information.","done_evidence":"A marked inventory assigns an action and a reviewer to every item that carries the family name.","page":29},{"name":"The Cost Line","purpose":"Separate money already spent from the extra cost of the proposed change.","done_evidence":"The estimate separates included work, added labor and a conditional setup charge with its cutoff time.","page":33},{"name":"The Keep List","purpose":"Name the parts you can carry forward with their approvals intact.","done_evidence":"The carryover list links each unchanged feature to a signed sample and flags placement for fresh review.","page":37},{"name":"The Rework List","purpose":"Turn each affected detail into a piece of work someone can check.","done_evidence":"Each rework ticket names a maker, an input, a finished sample and a visible acceptance test.","page":41},{"name":"The Discard List","purpose":"Take superseded materials out of circulation while keeping a retrievable copy.","done_evidence":"A retirement record shows where the old program was filed and who took the unused bands off the bench.","page":45},{"name":"The Re-Approved Brief","purpose":"Give the client one current description of the job to review.","done_evidence":"A dated scope approval identifies the selected sample, quantity, packaging and limits of the owner’s signoff.","page":49},{"name":"The New Quote","purpose":"Show how the revised work changes the total and the delivery plan.","done_evidence":"The revised quote reconciles every addition and credit to the new total, deposit and pickup balance.","page":53},{"name":"The Written Yes","purpose":"Get permission to start on a specific version at an agreed price and time.","done_evidence":"The owner’s saved reply authorizes production against the named brief and quote at the stated price and pickup time.","page":57},{"name":"The Branch Copy","purpose":"Start the revision in a separate working copy with a clear trail back to its source.","done_evidence":"The new session opens independently and its project note identifies the exact approved mix it came from.","page":61},{"name":"The Old Version Shelf","purpose":"Keep earlier versions easy to retrieve and hard to send by mistake.","done_evidence":"A retrieval test locates the archived mix by its tag while the desk folder shows one authorized release.","page":65},{"name":"The Moved Deadline","purpose":"Work backward from the first real use to find a delivery time everyone can meet.","done_evidence":"The updated schedule names the review cutoff, export window, desk test and fallback release for the first tour.","page":69},{"name":"The Re-Check Round","purpose":"Ask reviewers to try the revised work where people will actually use it.","done_evidence":"A listening log records the tested mix, the cue location, each reviewer’s finding and the result of the retest.","page":73},{"name":"The Cancellation Note","purpose":"Record a full stop clearly enough that nobody restarts the job by habit.","done_evidence":"A dated cancellation record identifies the full scope, each outlet’s response and any remaining booking cost.","page":77},{"name":"The Partial Stop","purpose":"Draw a clear boundary between the canceled work and the pieces still moving.","done_evidence":"The club’s signed split list assigns every track and map to stop, continue or revise.","page":81},{"name":"The Compare Sheet","purpose":"Show the client exactly where the replacement differs from the last approved version.","done_evidence":"The comparison sheet pairs matching views of both bags with labeled handle measurements and the revised quantity.","page":85},{"name":"The Final Check","purpose":"Test a finished item from the actual batch against the revised instructions.","done_evidence":"The batch sheet confirms the sample’s handle drop and a two-sided inspection of all twenty instruction cards.","page":89},{"name":"The Handoff Package","purpose":"Put the correct materials in the recipient’s hands with clear instructions for using them.","done_evidence":"The substitute’s receipt lists twenty T2 kits, one marked demonstration bag and the location of the retired sample.","page":93},{"name":"The Refund Line","purpose":"Reconcile the original payment with the revised order and document what actually went back.","done_evidence":"The refund entry matches the revised total to the original receipt and a completed refund with its reference number.","page":97},{"name":"The Close Message","purpose":"Give the client one short account of what arrived and what remains open.","done_evidence":"A sent closing message ties the classroom receipt and refund reference to the final pattern and any outstanding action.","page":101},{"name":"The Change Note","purpose":"Turn one hard-won detail into a useful instruction for the next job.","done_evidence":"A tested packing instruction records the original mismatch, the new inspection point and the result on the next job.","page":105}];
+const sectionNames=['Receiving the change','Deciding what returns','Working the change','Delivering again'];
+const key='wren.ops.vol04.changeBuilder.v1';
+const fields=['done_evidence','owner','approval_gate','version_tag','rollback'];
+const $=id=>document.getElementById(id);
+const num=i=>String(i+1).padStart(2,'0');
+const text=(id,val)=>{$(id).textContent=val};
+const blank=()=>({open:false,i:0,entries:stages.map(()=>Object.fromEntries(fields.map(f=>[f,''])))});
+const marked=i=>!!plan.entries[i].done_evidence.trim();
+const warning='Storage is unavailable. Keep this tab open. Copy your work before you leave.';
+function load(){
+ const data=blank();
+ try{
+  const stored=JSON.parse(localStorage.getItem(key));
+  if(stored && Array.isArray(stored.entries)){
+   data.open=stored.open===true;
+   if(data.open && Number.isInteger(stored.i)&&stages[stored.i])data.i=stored.i;
+   data.entries.forEach((entry,i)=>fields.forEach(f=>{
+    const v=stored.entries[i]?.[f];if(typeof v==='string')entry[f]=v;
+   }));
+  }
+ }catch{ text('warning',warning) }
+ return data;
+}
+let plan=load(),storedOK=!$('warning').textContent;
+function save(){
+ try{
+  localStorage.setItem(key,JSON.stringify(plan));storedOK=true;text('warning','');
+ }catch{ storedOK=false;text('warning',warning) }
+ const msg=storedOK?'Saved in this browser':'In this tab only';
+ if($('saving').textContent!==msg)text('saving',msg);
+}
+const symbols={
+ locked:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>',
+ filled:'<circle cx="12" cy="12" r="10"/><path d="M7 12l3 3 7-7"/>',
+ empty:'<circle cx="12" cy="12" r="8"/>'
+};
+function list(){
+ $('groupList').replaceChildren();
+ stages.forEach((s,i)=>{
+  if(i%6===0){
+   const h=document.createElement('h3');h.className='groupTitle';
+   const badge=document.createElement('b');badge.textContent='ABCD'[i/6];
+   h.append(badge,sectionNames[i/6]);$('groupList').append(h)
+  }
+  const btn=document.createElement('button');btn.className='stage';btn.id='item'+i;
+  const number=document.createElement('span');number.textContent=num(i);
+  const summary=document.createElement('span');summary.textContent=s.name;
+  const page=document.createElement('span');page.className='page';page.textContent='See page '+s.page;
+  summary.append(page);btn.append(number,summary,document.createElement('span'));
+  btn.addEventListener('click',()=>show(i));$('groupList').append(btn);
+ });
+}
+function badge(i){
+ const btn=$('item'+i),locked=i>0&&!plan.open;
+ const state=locked?'locked':marked(i)?'filled':'empty';
+ if(btn.dataset.state===state)return;
+ btn.dataset.state=state;btn.disabled=locked;
+ btn.lastElementChild.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+symbols[state]+'</svg>';
+ const status=locked?'Locked':marked(i)?'Evidence added':'No evidence';
+ btn.setAttribute('aria-label','Stage '+num(i)+' · '+stages[i].name+' · See page '+stages[i].page+' · '+status)
+}
+function progress(){
+ $('useSample').hidden=marked(plan.i);
+ const done=stages.reduce((count,_,i)=>count+Number(marked(i)),0);
+ const label=done+' of 24 stages with evidence';
+ if($('progressText').textContent!==label)text('progressText',label);
+ $('meter').style.width=done/24*100+'%';
+ document.querySelector('.track').setAttribute('aria-valuenow',done);
+ const state=String(marked(plan.i));
+ if($('status').dataset.done!==state){
+  $('status').dataset.done=state;text('status',marked(plan.i)?'Evidence added':'No evidence yet');
+ }
+ badge(plan.i);
+}
+function focusTop(element){
+ element.focus();
+ element.scrollIntoView({block:'start'});
+}
+function toggleList(open){
+ document.querySelector('main').classList.toggle('listOpen',open);
+ $('stagesBtn').setAttribute('aria-expanded',open);
+ text('toggleLabel',open?'Back':'Stage list');
+ if(open)focusTop($('listTitle'));
+}
+function show(i,focus=true){
+ if(i<0 || i>=24 || (i>0&&!plan.open))return;
+ toggleList(false);plan.i=i;const s=stages[i];
+ text('stageNo','Stage '+num(i));text('paperPage','See page '+s.page);
+ text('stageName',s.name);text('purpose',s.purpose);text('example',s.done_evidence);
+ fields.forEach(f=>{$(f).value=plan.entries[i][f]});
+ stages.forEach((_,j)=>{
+  badge(j);const el=$('item'+j);
+  if(i===j)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+ });
+ $('unlockPrompt').hidden=plan.open;$('export').hidden=!plan.open;
+ $('accessDetails').hidden=plan.open;
+ $('previous').disabled=i===0;
+ text('next',!plan.open?'Unlock stages':i===23?'Back to start':'Next stage ›');
+ progress();
+ if(focus){
+  save();
+  const nav=$('groupList'),box=nav.getBoundingClientRect(),target=$('item'+i).getBoundingClientRect();
+  if(target.top<box.top||target.bottom>box.bottom)nav.scrollTop+=target.top-box.top-70;
+  $('stageName').focus();$('sheet').scrollIntoView({block:'start'});
+ }
+}
+fields.forEach(f=>$(f).addEventListener('input',()=>{
+ plan.entries[plan.i][f]=$(f).value;save();if(f==='done_evidence')progress();
+}));
+$('jump').onclick=()=>show(plan.i);
+$('useSample').onclick=()=>{
+ if(plan.entries[plan.i].done_evidence.trim())return;
+ $('done_evidence').value=stages[plan.i].done_evidence;
+ $('done_evidence').dispatchEvent(new Event('input'));
+ $('done_evidence').focus();
+};
+$('showNotes').onclick=()=>{
+ const area=$('notesContent');area.replaceChildren();
+ plan.entries.forEach((e,i)=>{
+  if((!plan.open&&i>0)||(!e.version_tag.trim()&&!e.rollback.trim()))return;
+  const btn=document.createElement('button');
+  const title=document.createElement('strong');title.textContent=num(i)+' · '+stages[i].name;btn.append(title);
+  const version=document.createElement('span');version.textContent=e.version_tag.trim()||'No version tag';btn.append(version);
+  const note=document.createElement('span');note.textContent=e.rollback.trim()||'No roll-back note';btn.append(note);
+  btn.onclick=()=>{$('notesDialog').close();show(i);$('version_tag').focus()};area.append(btn);
+ });
+ text('notesHelp',area.children.length?'Choose a stage to edit its version tag or roll-back note.':'Add a version tag or roll-back note to see it here.');
+ $('notesDialog').showModal();
+};
+$('closeNotes').onclick=()=>$('notesDialog').close();
+let afterUnlock=0;
+function promptCode(target=0){
+ afterUnlock=target;
+ $('bookCode').value='';text('codeError','');$('bookCode').removeAttribute('aria-invalid');$('access').showModal();
+}
+function check(){
+ if($('bookCode').value.trim()!=='7004'){
+  text('codeError','That code doesn’t match. Check page 221 and try again.');
+  $('bookCode').setAttribute('aria-invalid','true');$('bookCode').select();$('bookCode').focus();return;
+ }
+ $('access').close();plan.open=true;show(afterUnlock);text('saving','All 24 stages unlocked');
+}
+$('unlockPrompt').onclick=()=>promptCode(0);
+$('cancelCode').onclick=()=>$('access').close();
+$('unlock').onclick=check;
+$('bookCode').onkeydown=e=>{if(e.key==='Enter')check()};
+$('stagesBtn').onclick=()=>{if($('stagesBtn').getAttribute('aria-expanded')==='true')show(plan.i);else toggleList(true)};
+$('closeList').onclick=()=>show(plan.i);
+$('previous').onclick=()=>show(plan.i-1);
+$('next').onclick=()=>plan.open?show((plan.i+1)%24):promptCode(1);
+$('reset').onclick=()=>$('confirmReset').showModal();
+$('cancelReset').onclick=()=>$('confirmReset').close();
+$('erase').onclick=()=>{
+ $('confirmReset').close();plan=blank();show(0);
+ try{localStorage.removeItem(key);text('saving','Plan cleared')}catch{text('warning',warning)}
+};
+function cell(value){
+ let s=String(value);
+ if(/^[\s\u0000-\u001f]*[=+@-]/.test(s))s="'"+s;
+ return '"'+s.replaceAll('"','""')+'"';
+}
+$('export').onclick=()=>{
+ if(!plan.open)return;
+ const rows=stages.map((s,i)=>{
+  const e=plan.entries[i];return [num(i),s.name,e.done_evidence,e.owner,e.approval_gate].map(cell).join(',');
+ });
+ const csv=['stage,name,done_evidence,owner,approval_gate',...rows].join('\r\n')+'\r\n';
+ const href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=href;a.download='OPS04_change_plan.csv';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),15000);
+ text('saving','24 rows ready for download');
+};
+list();show(plan.i,false);text('saving',storedOK?'Autosaves in this browser':'In this tab only');
+</script>
+</body>
+</html>
