@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; font-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<title>24-Stage Handover Builder · The Desk Between Shifts · Wren &amp; Reason</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#F5F2EA;--teal:#1F4E52;--deep:#143638;--gold:#A5762F;--ink:#22282A;--muted:#475D5B;--mint:#E4F0EB;--line:#C6D3CD;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.46 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
+:where(h1,h2,h3,p){margin:0}
+h1,h2,h3{font:700 34px/1.1 var(--serif);color:var(--deep);letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(36px,4.5vw,61px);color:#fff}
+h2{font-size:clamp(32px,3.8vw,46px)}
+h3{font-size:25px}
+.wrap{width:min(93%,1190px);margin-inline:auto}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.split{justify-content:space-between}
+.mast{background:var(--deep);color:var(--paper);border-bottom:4px solid var(--gold)}
+.mast .wrap{padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.imprint{font:700 20px/1.15 var(--serif);margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.imprint img{height:47px;width:47px;border:2px solid var(--paper);border-radius:50%;background:white}
+.imprint span{font:18px/1.2 Arial,sans-serif;letter-spacing:.025em;padding-left:12px;border-left:1px solid #A5C1B8}
+.book{font:italic 23px/1.25 var(--serif);margin-top:6px;color:#F8DBA8}
+.art{width:210px;max-width:21%;margin-right:2%;flex:none}
+button,input,textarea,select{min-height:52px;min-width:52px;max-width:100%;font:inherit;color:inherit;border-radius:7px}
+button{cursor:pointer;border:1.5px solid var(--teal);display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:10px 17px;background:white;color:var(--teal);font-weight:650;line-height:1.28}
+button.primary{background:var(--teal);color:white}
+button:hover:enabled{background:var(--mint);color:var(--deep)}
+button.primary:hover:enabled{background:var(--deep);color:white}
+button:disabled{cursor:default;color:var(--muted);border-color:var(--line);background:var(--paper)}
+button.subtle{border-color:transparent;background:none}
+:focus-visible{outline:3px solid #804E03;outline-offset:3px;box-shadow:0 0 0 3px white}
+.icon{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bar{gap:20px;margin:22px auto}
+.countbox{flex:1 0 275px;color:var(--deep);max-width:480px}
+#meter{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin-top:9px}
+#meter span{height:10px;background:#BBCBC4;border-radius:1px}
+#meter span.set{background:var(--teal)}
+#meter span:nth-child(6n+1){margin-left:3px}
+#meter span:first-child{margin-left:0}
+#banner{background:#FFFAEA;border:1px solid #DED4B4;border-left:5px solid var(--gold);padding:12px 18px;border-radius:0 7px 7px 0;margin-bottom:22px}
+#banner p{flex:1 1 280px;color:var(--deep)}
+#live:not(:empty),#issue:not(:empty){margin:12px 0;font-weight:600;color:var(--teal)}
+#issue:not(:empty),#bad{color:#8A361D}
+#desk{display:grid;grid-template-columns:minmax(328px,32%) 1fr;gap:24px;align-items:start}
+.surface{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 10px #14363808}
+nav{position:sticky;top:16px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;min-height:270px}
+.navhead{padding:18px 22px;border-bottom:1px solid var(--line)}
+.navhead h2{font-size:27px}
+#list{padding:0 9px 12px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding:8px;scrollbar-color:#90A8A0 transparent}
+#list h3{font:700 18px/1.35 Arial,sans-serif;letter-spacing:0;color:var(--teal);padding:20px 11px 8px}
+#list button{width:100%;background:white;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;padding:14px 12px;justify-content:start}
+#list button:hover{background:var(--paper)}
+#list button[aria-current]{background:var(--mint);box-shadow:inset 4px 0 var(--teal);border-radius:6px;color:var(--deep)}
+#list .num{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:700}
+#list .detail{grid-column:2;color:var(--muted);font-weight:400}
+#editor,#sheet{padding:clamp(20px,3vw,38px)}
+#editor{border-top:5px solid var(--teal)}
+#kicker{font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.meta{gap:5px 14px;font-size:18px;color:var(--teal);margin-bottom:10px}
+#purpose{margin-top:11px;font-size:20px;line-height:1.45}
+#sample{background:var(--paper);border-left:4px solid var(--gold);padding:17px 21px 18px;border-radius:0 8px 8px 0;margin:22px 0}
+#example{font:21px/1.41 var(--serif);margin:9px 0 15px}
+label{display:block;font-weight:650;color:var(--deep)}
+input,textarea,select{width:100%;display:block;font-weight:400;color:var(--ink);background:white;border:1.5px solid #638179;padding:11px 12px;margin-top:6px}
+input::placeholder,textarea::placeholder{opacity:1;color:var(--muted)}
+textarea{resize:vertical}
+#fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#fields .wide{grid-column:1/-1}
+#ownerline{margin:22px 0;background:var(--mint);color:var(--deep);padding:18px 20px;border-radius:8px;white-space:pre-wrap}
+#ownerline p{margin-top:5px}
+.bottom{padding-top:18px;border-top:1px solid var(--line)}
+#storage{display:block;color:var(--muted);margin-bottom:14px}
+#sheet{max-width:940px;margin:auto}
+#sheet p{margin-top:12px}
+#filter{width:auto}
+#records{display:grid;gap:12px;margin:18px 0}
+#records button{display:block;text-align:left;padding:18px 20px;border:1px solid #8CA7A0;white-space:pre-wrap}
+#records span{display:block;font-weight:400;color:var(--ink);margin-top:8px}
+#records .route{color:var(--teal);font-weight:650;font-size:20px}
+#records .summary{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin:32px auto;padding:22px 0;color:var(--muted)}
+dialog{padding:26px;color:var(--ink);width:min(90%,480px);margin:auto;max-height:93dvh}
+dialog::backdrop{background:#0B282BD9}
+dialog h2{font-size:32px}
+dialog p,dialog label{margin:16px 0}
+#code{font:700 25px/1.25 Arial,sans-serif;letter-spacing:.22em}
+#mobileList,#closeList{display:none}
+#stageTitle,#sheetTitle,#stageNav{scroll-margin-block:74px}
+@media(max-width:940px){
+ .art{width:160px}.bar{gap:14px}
+ #desk{display:block}#stageNav{display:none;position:static;max-height:70dvh;margin-bottom:16px}
+ #stageNav.shown{display:flex}#mobileList,#closeList{display:inline-flex}
+ .navhead{padding:10px 17px}.actions{gap:8px}
+ .countbox{max-width:none;flex-basis:100%}.actions button{flex:1 1 auto}
+}
+@media(max-width:650px){
+ .wrap{width:92%}.mast .wrap{padding:16px 0}.art{display:none}
+ .imprint{gap:8px;font-size:18px;margin-bottom:13px}.imprint img{width:36px;height:36px}
+ .imprint span{padding-left:8px;letter-spacing:0}.book{font-size:20px}
+ .bar{margin:16px auto;gap:12px}.actions{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ button{padding:10px 12px;gap:7px}.actions button{padding:9px 5px}
+ #banner{padding:13px 14px;margin-bottom:15px}#banner button{flex:auto}
+ #editor,#sheet{padding:18px 16px}
+ #fields{grid-template-columns:1fr;gap:15px}
+ #sample,#ownerline,#records button{padding:15px}
+ #purpose,#example{font-size:19px}.bottom{gap:8px}
+ .bottom button{flex:auto}dialog{padding:20px}#filter{width:100%}
+}
+@media(max-width:373px){
+ .actions .icon{display:none}
+ .imprint{flex-wrap:wrap}.imprint span{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<header class="mast">
+<div class="wrap">
+<div>
+<div class="imprint"><img alt="" src="data:image/jpeg;base64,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"> Wren &amp; Reason <span>OPS · Volume 03</span></div>
+<h1>24-Stage Handover Builder</h1>
+<p class="book">The Desk Between Shifts</p>
+</div>
+<svg class="art" aria-hidden="true" viewBox="0 0 228 150" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M14 133H216M2 141H105M116 141H205" stroke="#76A198" stroke-width="2"/>
+<g transform="rotate(-10 111 82)" stroke-width="3">
+<path d="M36 39V25H90L100 39H171V113H36Z" fill="#DCB16A" stroke="#F3D29E"/>
+<path d="M56 16H145L165 36V111H56Z" fill="#F5F2EA" stroke="#1F4E52"/>
+<path d="M145 16V36H165M71 37H115M72 51H142M72 65H122" stroke="#1F4E52"/>
+<path d="M31 73H108L118 60H182L166 122H32Z" fill="#C59344" stroke="#F8D596"/>
+<path d="M47 87H87M47 98H70" stroke="#F5F2EA"/>
+</g>
+<circle cx="177" cy="90" r="34" fill="#E4F0EB" stroke="#143638" stroke-width="4"/>
+<path d="M160 91L172 103L193 78" stroke="#1F4E52" stroke-width="7"/>
+</svg>
+</div>
+</header>
+<main class="wrap">
+<div class="bar row split">
+<div class="countbox"><strong id="count" aria-live="polite"></strong><div id="meter" aria-hidden="true"></div></div>
+<div class="actions row">
+<button id="mobileList" aria-expanded="false" aria-controls="stageNav"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M9 5H21M9 12H21M9 19H21M3 5H4M3 12H4M3 19H4"/></svg>Stages</button>
+<button id="toggle"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 4H19V21H5ZM9 2H15V6H9ZM9 11H15M9 15H15"/></svg><span>Shift sheet</span></button>
+<button id="export"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2V15M7 10L12 15L17 10M3 16V21H21V16"/></svg>Export CSV</button>
+<button id="reset" class="subtle"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 10A9 9 0 1 1 5 18M3 4V10H9"/></svg>Reset</button>
+</div>
+</div>
+<div class="row split" id="banner">
+<p><strong>Stage 01 is open.</strong> Use the code on page 221 to edit all 24 stages and export your work.</p>
+<button id="access" class="primary">Unlock all stages</button>
+</div>
+<p id="issue" role="alert"></p><p id="live" role="status" aria-live="polite"></p>
+<div id="desk">
+<nav class="surface" id="stageNav" aria-label="Stage list" tabindex="-1">
+<div class="navhead row split"><h2>Stages</h2><button id="closeList">Close</button></div>
+<div id="list"></div>
+</nav>
+<article id="editor" class="surface" aria-labelledby="stageTitle">
+<div class="row split meta"><span id="kicker"></span><span id="page"></span></div>
+<h2 id="stageTitle" tabindex="-1"></h2>
+<p id="purpose"></p>
+<section id="sample"><h3>Evidence from the book</h3><p id="example"></p><button id="use">Use this example</button></section>
+<div id="fields">
+<label class="wide">Done evidence<textarea id="evidence" rows="3" placeholder="What can the next person check?"></textarea></label>
+<label>Owner<input id="owner" placeholder="One person’s name"></label>
+<label>Approval gate<input id="gate" placeholder="Who signs off, and when?"></label>
+<label class="wide">Next action<textarea id="action" rows="2" placeholder="Include the time received, the task and when it’s due."></textarea></label>
+</div>
+<section id="ownerline"><h3>Handover line</h3><p id="line"></p></section>
+<span id="storage"></span>
+<div class="row split bottom"><button id="previous">Previous</button><button class="primary" id="next">Next stage</button></div>
+</article>
+</div>
+<article id="sheet" class="surface" hidden aria-labelledby="sheetTitle">
+<div class="row split"><h2 id="sheetTitle" tabindex="-1">Shift sheet</h2><button id="return">Back to editor</button></div>
+<p>Read the owner and next action together. Select a row to update it.</p>
+<p id="tally" aria-live="polite"></p>
+<div class="row split"><label>Show stages<select id="filter"><option>All stages</option><option>With entries</option><option>Missing owner or action</option><option>Owner and action set</option></select></label>
+<button class="primary" id="extended">Export with next actions</button></div>
+<p>Export CSV saves five columns. The shift sheet export adds next_action as a sixth column.</p>
+<div id="records"></div><button id="back">Back to editor</button>
+</article>
+</main>
+<footer class="wrap"><strong>Wren &amp; Reason · Eunju Song</strong><p>Use file numbers in place of personal details. This planner keeps entries in this browser. On a shared device, save a copy and reset the planner before leaving.</p></footer>
+<dialog id="gateDialog" class="surface" aria-labelledby="unlockTitle">
+<h2 id="unlockTitle">Open all 24 stages</h2>
+<p id="hint">Find the four-digit code on the Bonus Online Handover Builder page of your OPS Volume 03 book.</p>
+<label>Book code · page 221<input id="code" inputmode="numeric" autocapitalize="off" autocomplete="off" aria-describedby="hint bad"></label>
+<p id="bad" role="alert"></p><div class="row split"><button id="cancel">Cancel</button><button id="unlock" class="primary">Unlock</button></div>
+</dialog>
+<dialog id="confirm" class="surface" aria-labelledby="ask"><h2 id="ask"></h2><p id="detail"></p><div class="row split"><button id="keep">Cancel</button><button class="primary" id="yes">Confirm</button></div></dialog>
+<script>
+'use strict';
+const chapters=[{"name":"The Shared Desk","purpose":"Give both shifts one place to check before anyone makes a promise.","evidence":"Both shifts can find the same open request by its number and point to the original message from there.","page":13},{"name":"The Open File List","purpose":"Count the promises that still need attention when the shift changes.","evidence":"The open list covers every outstanding promise and explains any mismatch between the tags and the recorded jobs.","page":17},{"name":"The Status Line","purpose":"Record the last thing you can verify and when it happened.","evidence":"A dated line on the file matches the latest event in the supporting record, including any limit on the hold.","page":21},{"name":"The Next Action Field","purpose":"Write the first move another person can make without retracing your work.","evidence":"The next action names a specific item, a starting move, and a clear stopping point if the details disagree.","page":25},{"name":"The Owner's Name","purpose":"Put the person who accepted the next action on the same line as the handoff.","evidence":"One line records who accepted the handoff, when they answered, and the next action they agreed to take.","page":29},{"name":"The Handover Window","purpose":"Set aside a short stretch of time to compare notes and pass responsibility.","evidence":"The shift schedule shows a start time, a cutoff, and a named person covering arrivals during the exchange.","page":33},{"name":"The Handover Sheet","purpose":"Gather the details a relief clerk needs in one dated view of the work.","evidence":"A dated sheet has one row per open request and a working reference back to each full file.","page":37},{"name":"The Done vs Waiting Split","purpose":"Separate what the desk has finished from the answer it still needs.","evidence":"The ticket pairs a verified finished step with a separate line naming the outstanding answer and its next check.","page":41},{"name":"The Waiting-On List","purpose":"Give each missing reply a place to arrive and a time to check again.","evidence":"Each live wait names the expected reply, its destination, the person checking, and the next check time.","page":45},{"name":"The Deadline Flag","purpose":"Show when a promise comes due and how early someone must act to keep it.","evidence":"The flagged row shows the promised time, an earlier decision time, and who can approve a change.","page":49},{"name":"The Access Note","purpose":"Point the next person to the right record and a way to get help opening it.","evidence":"The relief clerk has tested the route to the record and identified who can make any restricted change.","page":53},{"name":"The Read-Back","purpose":"Ask the new owner to put the handoff into words while there is time to fix it.","evidence":"The incoming owner’s account of the file, action, and time agrees with the corrected handover entry.","page":57},{"name":"The Mid-Task Change","purpose":"Mark exactly where work stopped when the person doing it has to leave.","evidence":"The handoff identifies the last verified step and the check needed to settle any unfinished attempt.","page":61},{"name":"The Case of Two Hands","purpose":"Give two willing helpers separate jobs and one person the final say on sending.","evidence":"Both helpers have agreed on one sender, and the working file shows what each person will contribute.","page":65},{"name":"The Silent Shift","purpose":"Leave a handoff that works even when the two shifts never meet.","evidence":"The closing entry gives a pickup time and shows accepted coverage for every promise due before reopening.","page":69},{"name":"The Late Arrival","purpose":"Give new work a clear route when it arrives after the handover has started.","evidence":"The late entry has an arrival time, a receipt acknowledgment, and a named person who accepted the next step.","page":73},{"name":"The Missing Note","purpose":"Rebuild the smallest reliable account of a request when the handoff is missing.","evidence":"The rebuilt entry separates verified facts from the visitor’s account and assigns a person to check the remaining gap.","page":77},{"name":"The Returner","purpose":"Bring a returning coworker up to date before they resume anything they left behind.","evidence":"The returning clerk has matched old reminders to current files and recorded any work explicitly taken back.","page":81},{"name":"The Pick-Up Check","purpose":"Confirm that the first promised move actually started after the exchange.","evidence":"The pickup record shows a timed first attempt or a specific obstacle with a named person working on it.","page":85},{"name":"The Duplicate Alert","purpose":"Pause a possible repeat long enough to tell it from a separate request.","evidence":"The two records point to each other and show the confirmed total and what to do with each order.","page":89},{"name":"The Close-Out Confirmation","purpose":"Match the last promise to proof that the desk kept it before closing the file.","evidence":"The closed row points to dated proof of the final promise and accounts for every remaining item.","page":93},{"name":"The Shift Summary","purpose":"Tell the next shift what changed, what carries over, and what needs attention first.","evidence":"The dated summary agrees with the live count and points to the first decision, its owner, and its file.","page":97},{"name":"The Recurring Gap","purpose":"Find one repeat breakdown and test a small change at the point where it starts.","evidence":"A trial note records the change, the count and total for each group, and a decision about the next trial.","page":101},{"name":"The Desk Note","purpose":"Turn a tested improvement into a short instruction the next substitute can use.","evidence":"A substitute has used the dated instruction at the workstation, and the note names its reviewer and review date.","page":105}];
+const get=id=>document.getElementById(id);
+const num=i=>String(i+1).padStart(2,'0');
+const key='wr.ops.vol03.handover.v1';
+const fields=['evidence','owner','gate','action'];
+const sections=['Before the handover','Writing the handover','Awkward handovers','After the shift'];
+const clean=()=>({all:false,selected:0,rows:chapters.map(()=>({evidence:'',owner:'',gate:'',action:''}))});
+let book=clean(),writable=true,goAfter=0,onAccept;
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved){
+  if(!Array.isArray(saved.rows)||saved.rows.length!==24||!saved.rows.every(r=>fields.every(f=>typeof r[f]==='string')))throw Error();
+  book.all=saved.all===true;book.rows=saved.rows;
+  if(book.all&&Number.isInteger(saved.selected)&&saved.selected>=0&&saved.selected<24)book.selected=saved.selected;
+ }
+}catch{writable=false}
+function store(){
+ if(writable){try{localStorage.setItem(key,JSON.stringify(book))}catch{writable=false}}
+ get('storage').textContent=writable?'Saved in this browser.':'Session only. Export a copy before closing this page.';
+ get('issue').textContent=writable?'':'Browser storage is unavailable. Changes will last only while this page stays open.';
+}
+function make(tag,parent,txt=''){
+ const el=document.createElement(tag);el.textContent=txt;parent.appendChild(el);return el;
+}
+const buttons=chapters.map((ch,i)=>{
+ if(i%6===0)make('h3',get('list'),sections[i/6]);
+ const b=make('button',get('list'));make('span',b,num(i)).className='num';make('span',b,ch.name);
+ make('span',b).className='detail';b.onclick=()=>choose(i);return b;
+});
+const bars=chapters.map(()=>make('span',get('meter')));
+const entered=r=>fields.some(f=>r[f].trim());
+const assigned=r=>!!(r.owner.trim()&&r.action.trim());
+function progress(){
+ let total=0;
+ book.rows.forEach((r,i)=>{
+  const done=!!r.evidence.trim();
+  const active=book.all||i===0;
+  const b=buttons[i];
+  if(done&&active)total++;
+  bars[i].classList.toggle('set',done&&active);
+  const info='See page '+chapters[i].page+' · '+(!active?'Locked':done?'✓ Defined':entered(r)?'Draft':'Open');
+  if(b.lastChild.textContent!==info)b.lastChild.textContent=info;
+  if(i===book.selected)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+ });
+ const label=total+' of 24 stages with evidence';
+ if(get('count').textContent!==label)get('count').textContent=label;
+ const r=book.rows[book.selected];
+ get('line').textContent=pair(r);
+}
+function pair(r){return (r.owner.trim()||'Owner needed')+' — '+(r.action.trim()||'Next action needed')}
+function refresh(){
+ const i=book.selected,c=chapters[i];
+ get('kicker').textContent='Stage '+num(i);get('page').textContent='See page '+c.page;
+ get('stageTitle').textContent=c.name;get('purpose').textContent=c.purpose;get('example').textContent=c.evidence;
+ fields.forEach(f=>get(f).value=book.rows[i][f]);
+ get('banner').hidden=book.all;get('previous').disabled=i===0;
+ get('next').textContent=!book.all?'Enter book code':i===23?'Shift sheet':'Next stage';
+ progress();
+}
+function position(){
+ const list=get('list'),i=book.selected,b=buttons[i];
+ if(!i){list.scrollTop=0;return}
+ const bounds=list.getBoundingClientRect(),row=b.getBoundingClientRect();
+ if(row.top<bounds.top+4||row.bottom>bounds.bottom-4){
+  list.scrollTop+=row.top-bounds.top-(i%6===0?b.previousElementSibling.offsetHeight:12);
+ }
+}
+function point(id){
+ const target=get(id);target.focus();target.scrollIntoView({block:'start'});
+}
+function menu(show){
+ get('stageNav').classList.toggle('shown',show);
+ get('mobileList').setAttribute('aria-expanded',String(show));
+ if(show){get('desk').hidden=false;get('sheet').hidden=true;get('toggle').lastElementChild.textContent='Shift sheet';point('stageNav');position()}
+}
+function switchView(on){
+ menu(false);get('desk').hidden=on;get('sheet').hidden=!on;
+ get('toggle').lastElementChild.textContent=on?'Edit stages':'Shift sheet';
+ if(on){summarize();point('sheetTitle')}else{position();point('stageTitle')}
+}
+function choose(i){
+ if(!book.all&&i>0){promptCode(i);return}
+ book.selected=i;get('live').textContent='';refresh();store();switchView(false);
+}
+function promptCode(i){
+ goAfter=i;get('code').value='';get('bad').textContent='';get('code').removeAttribute('aria-invalid');
+ get('gateDialog').showModal();get('code').focus();
+}
+function unlock(){
+ if(get('code').value.trim()!=='7003'){
+  get('bad').textContent='That code didn’t match. Check the four digits on page 221.';
+  get('code').setAttribute('aria-invalid','true');get('code').select();return;
+ }
+ get('gateDialog').close();get('code').value='';book.all=true;choose(goAfter);get('live').textContent='All 24 stages are open.';
+}
+get('access').onclick=()=>promptCode(book.selected);
+get('cancel').onclick=()=>get('gateDialog').close();
+get('unlock').onclick=unlock;get('code').onkeydown=e=>{if(e.key==='Enter')unlock()};
+get('previous').onclick=()=>choose(book.selected-1);
+get('next').onclick=()=>book.selected===23?switchView(true):choose(book.selected+1);
+get('toggle').onclick=()=>switchView(get('sheet').hidden);
+get('return').onclick=get('back').onclick=()=>switchView(false);
+get('mobileList').onclick=()=>menu(!get('stageNav').classList.contains('shown'));
+get('closeList').onclick=()=>{menu(false);get('mobileList').focus()};
+for(const f of fields)get(f).oninput=()=>{
+ book.rows[book.selected][f]=get(f).value;get('live').textContent='';progress();store()
+};
+function confirmChange(question,description,caption,apply){
+ get('ask').textContent=question;get('detail').textContent=description;get('yes').textContent=caption;
+ onAccept=apply;get('confirm').showModal();get('keep').focus();
+}
+get('keep').onclick=()=>get('confirm').close();
+get('yes').onclick=()=>{get('confirm').close();onAccept()};
+get('use').onclick=()=>{
+ const field=get('evidence'),sample=chapters[book.selected].evidence;
+ function insert(){field.value=sample;field.oninput();field.focus()}
+ if(field.value.trim()&&field.value!==sample)confirmChange('Use the book example?','This changes only the evidence for the current stage.','Replace',insert);
+ else insert()
+};
+get('reset').onclick=()=>confirmChange('Clear this planner?','Reset removes all your entries and locks stages 02 through 24. Save any work you need first.','Reset planner',()=>{
+ book=clean();get('filter').selectedIndex=0;get('records').replaceChildren();get('tally').textContent='';
+ get('code').value='';choose(0);get('live').textContent='The planner is empty. Stage 01 is open.';window.scrollTo(0,0)
+});
+function summarize(){
+ const list=get('records'),which=get('filter').selectedIndex,n=book.all?24:1;
+ list.replaceChildren();let count=0;
+ book.rows.slice(0,n).forEach((r,i)=>{
+  const good=assigned(r);if(good)count++;
+  if((which===1&&!entered(r))||(which===2&&good)||(which===3&&!good))return;
+  const b=make('button',list,num(i)+' · '+chapters[i].name+' · See page '+chapters[i].page);
+  make('span',b,pair(r)).className='route';
+  if(r.evidence.trim())make('span',b,'Evidence · '+r.evidence);
+  if(r.gate.trim())make('span',b,'Approval · '+r.gate);
+  make('span',b,(good?'Owner and action set':'Needs a handover line')+' · Edit stage').className='summary';
+  b.onclick=()=>choose(i)
+ });
+ get('tally').textContent=count+' of '+n+' open stages have an owner and a next action. Showing '+list.childElementCount+'.';
+ if(!list.childElementCount)make('p',list,'No stages match this filter.');
+}
+get('filter').onchange=summarize;
+function encode(value){
+ const shield=/^[\s\u0000-\u001f]*[+@=＝＋＠－-]|^[\r\n\t]/u.test(value);
+ return '"'+(shield?"'":'')+value.replaceAll('"','""')+'"';
+}
+function download(extra){
+ if(!book.all){promptCode(book.selected);return}
+ const header='stage,name,done_evidence,owner,approval_gate'+(extra?',next_action':'');
+ const data=book.rows.map((r,i)=>{
+  const cells=[num(i),chapters[i].name,r.evidence,r.owner,r.gate];
+  if(extra)cells.push(r.action);
+  return cells.map(encode).join(',')
+ });
+ const body=['\ufeff',header,'\r\n',data.join('\r\n'),'\r\n'];
+ const anchor=make('a',document.body),url=URL.createObjectURL(new Blob(body,{type:'text/csv;charset=utf-8'}));
+ anchor.href=url;anchor.download=extra?'OPS03_shift_sheet.csv':'OPS03_handover.csv';anchor.click();anchor.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),10000);
+ get('live').textContent=extra?'Saved 24 stages including next actions.':'Saved 24 stages in five columns. The shift sheet export also includes next actions.';
+}
+get('extended').onclick=()=>download(true);get('export').onclick=()=>download(false);
+refresh();store();position();
+</script>
+</body>
+</html>
